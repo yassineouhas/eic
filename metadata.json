@@ -1,0 +1,5 @@
+{
+  "name": "Copy of EIC Construction Site Management",
+  "description": "A full-stack SaaS Construction Site Management Application to manage projects, sub-projects, tasks, and track hours with a calendar view. Built with React, TypeScript, and Tailwind CSS.",
+  "requestFramePermissions": []
+}
