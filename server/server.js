@@ -292,21 +292,12 @@ app.get('/api/tasks', async (req, res) => {
 });
 app.post('/api/tasks', async (req, res) => {
   try {
-    const { id, name, identifier, codification, projectId, subProjectId, status, description } = req.body;
-    let result;
-    if (id) {
-      [result] = await pool.query(
-        'INSERT INTO tasks (id, name, identifier, codification, projectId, subProjectId, status, description) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-        [id, name, identifier, codification, projectId, subProjectId, status, description]
-      );
-    } else {
-      [result] = await pool.query(
-        'INSERT INTO tasks (name, identifier, codification, projectId, subProjectId, status, description) VALUES (?, ?, ?, ?, ?, ?, ?)',
-        [name, identifier, codification, projectId, subProjectId, status, description]
-      );
-    }
-    const newId = id || result.insertId;
-    const [rows] = await pool.query('SELECT * FROM tasks WHERE id=?', [newId]);
+    const { name, identifier, codification, projectId, subProjectId, status, description } = req.body;
+    const [result] = await pool.query(
+      'INSERT INTO tasks (name, identifier, codification, projectId, subProjectId, status, description) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      [name, identifier, codification, projectId, subProjectId, status, description]
+    );
+    const [rows] = await pool.query('SELECT * FROM tasks WHERE id=?', [result.insertId]);
     res.status(201).json(rows[0]);
   } catch (e) {
     console.error(e);

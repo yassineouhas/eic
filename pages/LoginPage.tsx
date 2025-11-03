@@ -12,8 +12,8 @@ const LoginPage: React.FC = () => {
   const [isLoginView, setIsLoginView] = useState(true);
 
   // Login states
-  const [loginEmail, setLoginEmail] = useState('admin@eic.com');
-  const [loginPassword, setLoginPassword] = useState('password');
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
   const [loginError, setLoginError] = useState('');
 
   // Signup states

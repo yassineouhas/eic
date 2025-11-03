@@ -139,7 +139,8 @@ const TasksPage: React.FC = () => {
         if (editingTask) {
             dispatch({ type: 'UPDATE_TASK', payload: { ...editingTask, ...taskForm } });
         } else {
-            dispatch({ type: 'ADD_TASK', payload: { ...taskForm, id: Date.now() } as Task });
+            // Let the server assign the ID (AUTO_INCREMENT)
+            dispatch({ type: 'ADD_TASK', payload: { ...taskForm } as any });
         }
         closeTaskModal();
     };
@@ -196,7 +197,7 @@ const TasksPage: React.FC = () => {
         if (Object.keys(errors).length > 0) return;
 
         const newTask: Task = {
-            id: Date.now(),
+            // Let the server assign the ID for the merged task
             name: mergedTaskName,
             identifier: mergedTaskIdentifier,
             codification: mergedTaskCodification,
