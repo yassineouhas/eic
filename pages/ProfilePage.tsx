@@ -1,5 +1,6 @@
 ﻿import React, { useState } from 'react';
 import { useAppContext } from '../hooks/useAppContext';
+import { API } from '../utils/api';
 import Input from '../components/common/Input';
 import Button from '../components/common/Button';
 import { User as UserIcon } from 'lucide-react';
@@ -37,7 +38,7 @@ const ProfilePage: React.FC = () => {
         }
 
         try {
-            const res = await fetch(`http://localhost:3001/api/users/${currentUser.id}/change-password`, {
+            const res = await fetch(`${API}/users/${currentUser.id}/change-password`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ currentPassword, newPassword })

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Input from '../components/common/Input';
 import Button from '../components/common/Button';
 import { useAppContext } from '../hooks/useAppContext';
+import { API } from '../utils/api';
 
 const LoginPage: React.FC = () => {
   const { dispatch } = useAppContext();
@@ -26,7 +27,7 @@ const LoginPage: React.FC = () => {
     e.preventDefault();
     setLoginError('');
     try {
-      const res = await fetch('http://localhost:3001/api/login', {
+      const res = await fetch(`${API}/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: loginEmail, password: loginPassword })
@@ -56,7 +57,7 @@ const LoginPage: React.FC = () => {
       return;
     }
     try {
-      const res = await fetch('http://localhost:3001/api/users', {
+      const res = await fetch(`${API}/users`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: signupName, email: signupEmail, password: signupPassword, role: 'user' })
@@ -130,16 +131,9 @@ const LoginPage: React.FC = () => {
             </div>
           </>
         )}
-        <div className="mt-6 p-4 border-t-2 border-gray-200 text-sm text-gray-600">
-          <h3 className="font-semibold text-center mb-2">Comptes de test</h3>
-          <div className="space-y-2">
-            <p><strong>Admin:</strong> admin@eic.com / password</p>
-          </div>
-        </div>
       </div>
     </div>
   );
 };
 
 export default LoginPage;
-

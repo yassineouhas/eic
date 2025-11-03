@@ -1,5 +1,6 @@
 import React, { createContext, useReducer, Dispatch, ReactNode, useEffect } from 'react';
 import { AppState, Action, User } from '../types';
+import { API } from '../utils/api';
 
 const AppContext = createContext<{ state: AppState; dispatch: Dispatch<Action> } | undefined>(undefined);
 
@@ -105,7 +106,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   useEffect(() => {
     const load = async () => {
       try {
-        const base = 'http://localhost:3001/api';
+        const base = API;
         const [projectsRaw, users, subProjects, tasks, hoursEntriesRaw, leavesRaw] = await Promise.all([
           fetch(`${base}/projects`).then((r) => r.json()),
           fetch(`${base}/users`).then((r) => r.json()),
@@ -153,7 +154,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
   // API-aware dispatch wrapper so pages can keep using dispatch
   const dispatch: Dispatch<Action> = (action) => {
-    const base = 'http://localhost:3001/api';
+    const base = API;
     switch (action.type) {
       case 'ADD_USER': {
         const body = (action as any).payload;
